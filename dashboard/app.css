@@ -738,3 +738,20 @@ footer p:last-child {
     width: 100%;
   }
 }
+.vblock > span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #8b949e; font-weight: 600; line-height: 1.2; }
+.vblock > strong { display: block; font-size: 21px; line-height: 1.15; color: #f0f6fc; margin: 1px 0; font-variant-numeric: tabular-nums; }
+.vblock > span:last-child { display: block; font-size: 11.5px; color: #c9d1d9; }
+.valgrid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+body { padding-top: 10px; }
+header h1 { font-size: 26px; margin: 0 0 4px; }
+header p { margin: 4px 0; font-size: 13px; line-height: 1.35; }
+.strip { padding: 8px 10px; margin: 8px 0; }
+.band { padding: 8px 10px; margin: 8px 0; }
+.band h2 { margin: 0 0 6px; }
+.vblock { padding: 7px 9px; }
+.band table td, .band table th { padding: 3px 6px; }
+.oddsline { padding: 8px 10px; margin: 8px 0; }
+.oddsline table td, .oddsline table th { padding: 2px 6px; font-size: 11.5px; }
+.topfive { gap: 6px; margin: 8px 0; }
+.controls { margin: 8px 0; padding: 8px 10px; }
+table.board td { padding: 4px 6px; }

@@ -217,7 +217,7 @@ export function parseSnapshot(text: string): Snapshot {
   if (typeof parsed.source !== "string") {
     throw new SnapshotError("snapshot.source must be a string");
   }
-  const source = parsed.source.replace(/^https?:\/\//, "");
+  const source = parsed.source.replace(/https?:\/\//g, "");
   if (!isFiniteNumber(parsed.floor_usd) ||
       !Number.isSafeInteger(parsed.floor_usd) || parsed.floor_usd <= 0) {
     throw new SnapshotError("snapshot.floor_usd must be a positive safe integer");

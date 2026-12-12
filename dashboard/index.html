@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+<h1>Token Launch Radar</h1>
+<p>Expected value ranking for pre-launch protocols: expected value = launch odds &times; implied value. Odds are estimated from older peers in the same category, implied value comes from a grid-fit coefficient model over measured factors, and every model term must survive two held-out ablation tests before it is allowed to move a price. Bootstrap resampling turns each point rank into a rank range, so close calls read as ranges instead of false precision. Protocol names never set prices; only measured factors do. The board below is fully reproducible from the snapshot named in the meta line: refitting the same grid on the same inputs yields the same coefficients, the same odds, and the same ordering.</p>
+<p>How to read this page: the integrity strip summarizes the snapshot, the two evidence bands show why each surviving term is trusted, the odds line reports calibration at a glance, and the top-five cards preview the head of the board. Use the controls to filter by text, category, watchlist status, and lane, then select any board row to open its detail panel with the full equation, factor bars, calibration bin, peer set, scatter position, and a step-by-step farming plan with its budget. Protocols that already trade, and protocols set aside by the screen, live in their own lanes so the main board stays a clean pre-launch comparison.</p>
+<p><span id="asof"></span> <span id="sourceline"></span></p>
+</header>
+<section class="strip" id="strip"></section>
+<section class="band" id="heldout"></section>
+<section class="band" id="validation"></section>
+<div class="oddsline" id="oddsline"></div>
+<section class="topfive" id="topfive"></section>
+<div class="controls">
+<label>Search <input id="search" type="search" placeholder="Search protocol or slug"></label>
+<label>Category <select id="catselect"><option value="">All categories</option></select></label>
+<label><input id="wlonly" type="checkbox"> Watchlist only</label>
+<label>Lane <select id="laneselect"><option value="board">Board</option><option value="traded">Traded</option><option value="aside">Set aside</option></select></label>
+<span id="boardcount"></span>
+</div>
+<div id="boardwrap"></div>
+<section class="detail" id="detail" hidden></section>
+<div id="laneswrap"></div>
+<footer>
+<p><strong>Method.</strong> Each protocol is scored on measured factors only: traction, community size and growth, backing, product readiness, category age structure, and related signals present in the snapshot. A grid search fits one coefficient per factor against observed outcomes for older, already-resolved peers, and expected value multiplies the resulting implied value by the estimated probability of launch. Rankings are then re-estimated under bootstrap resampling of the peer set; the displayed range is the spread of ranks across resamples, which keeps near-ties honest, prevents a single lucky draw from looking like a firm ordering, and tells the reader at a glance which gaps are structural and which are noise. Watchlist flags mark protocols that clear the expected-value threshold after the farming budget is applied, not merely protocols with a high headline score.</p>
+<p><strong>Validation.</strong> Terms earn their place through two held-out ablation tests: removing a term must measurably worsen held-out fit, and the term must keep helping when the fit is repeated on a disjoint fold with different peers. Terms that fail either test are dropped from pricing entirely, and the evidence bands above report the deltas so a reader can see exactly what each surviving term contributes and what each rejected term failed to add. Odds calibration is checked by binning predicted launch probabilities against realized frequencies among older peers; a well-calibrated model should see realized rates track the predicted midpoints across bins, and the calibration line summarizes the largest deviation so miscalibration cannot hide inside an average.</p>
+<p><strong>Assumptions.</strong> Farmer share is fixed at 3% when translating expected value into farm budgets, launch odds are drawn from older peers in the same category rather than from the protocol itself, and all coefficients are grid-fit on the snapshot shown in the header rather than tuned by hand. Farming plans assume effort is spread across the steps listed in each detail panel and that budgets scale linearly with the farmer share; changing that share rescales budgets but never reorders the board. No protocol name, ticker, logo, or narrative ever enters the pricing formula: two protocols with identical measurements receive identical values regardless of what they are called, and renaming a protocol cannot move its rank.</p>
+</footer>
+<script src="zdata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -780,3 +780,19 @@ td.eq { display: table-cell; font-size: 11px; color: #8b949e; }
 .calib td, .calib th { padding: 2px 6px; font-size: 11.5px; }
 .detail h3 { margin: 10px 0 5px; }
 .scatter { max-width: 100%; height: auto; }
+.topfive { grid-template-columns: repeat(5, 1fr); }
+.topfive > :first-child { grid-column: 1 / -1; margin: 0; }
+.topfive > div { padding: 5px 7px; }
+.topfive p { font-size: 11px; margin: 1px 0; }
+.strip > div { padding: 5px 7px; }
+.strip > div > span:first-child { font-size: 15px; }
+.band p { margin: 2px 0; font-size: 11.5px; }
+.band h3 { margin: 6px 0 3px; }
+header h1 { font-size: 23px; }
+header p { font-size: 12.5px; line-height: 1.3; }
+.vblock { padding: 5px 7px; }
+.band table td, .band table th { padding: 2px 6px; }
+.oddsline { padding: 6px 8px; }
+.controls { padding: 6px 8px; }
+table.board td { padding: 3px 6px; }
+td.eq { padding: 2px 6px; }

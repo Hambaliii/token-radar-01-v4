@@ -418,12 +418,8 @@
     html += "</tbody></table>";
 
     html +=
-      "<p>A term is kept only if removing it worsens held-out error on " +
-      "BOTH tests.</p>";
-    html +=
-      "<p>Shipped coefficients: " + esc(shippedCoefficientsText()) + ".</p>";
-    html +=
-      "<p>Positive delta = removing the term raised held-out error.</p>";
+      "<p>A term is kept only if removing it worsens held-out error on BOTH tests (positive delta = removal raised error). Shipped coefficients: " +
+      esc(shippedCoefficientsText()) + ".</p>";
 
     setHtml("heldout", html);
   }

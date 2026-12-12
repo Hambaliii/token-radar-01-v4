@@ -466,16 +466,14 @@
       "<p>Launch-odds calibration: mean absolute error " +
       esc(num4(odds.mean_abs_calibration_error)) + " across 10 bins " +
       "(leave-one-out).</p>";
-    html += "<table><thead><tr>";
-    html += "<th>Bin</th><th>n</th><th>Predicted</th><th>Actual</th>";
-    html += "</tr></thead><tbody>";
-    bins.forEach(function (bin) {
-      html +=
-        "<tr><td>" + esc(binRangeText(bin)) + "</td><td>" + esc(fmtInt(bin.n)) +
-        "</td><td>" + esc(pct(bin.predicted)) + "</td><td>" +
-        esc(pct(bin.actual)) + "</td></tr>";
-    });
-    html += "</tbody></table>";
+    function binsTable(list) {
+      var t = "<table style=\"flex:1\"><thead><tr><th>Bin</th><th>n</th><th>Predicted</th><th>Actual</th></tr></thead><tbody>";
+      list.forEach(function (bin) {
+        t += "<tr><td>" + esc(binRangeText(bin)) + "</td><td>" + esc(fmtInt(bin.n)) + "</td><td>" + esc(pct(bin.predicted)) + "</td><td>" + esc(pct(bin.actual)) + "</td></tr>";
+      });
+      return t + "</tbody></table>";
+    }
+    html += "<div style=\"display:flex;gap:28px;align-items:flex-start\">" + binsTable(bins.slice(0, 5)) + binsTable(bins.slice(5)) + "</div>";
     setHtml("oddsline", html);
   }
 
@@ -624,7 +622,8 @@
   // ---------------------------------------------------------------------
 
   function boardRowHtml(row) {
-    var chains = (row.chains || []).join(", ");
+    var chainList = row.chains || [];
+    var chains = chainList.slice(0, 4).join(", ") + (chainList.length > 4 ? " +" + (chainList.length - 4) + " more" : "");
     var smallLine =
       esc(row.slug) + " · " + esc(catLabel(row.category)) +
       (chains ? " · " + esc(chains) : "");
@@ -803,9 +802,7 @@
     stages.forEach(function (stage, index) {
       var note = "";
       if (index === 1) {
-        note =
-          " (" + ratioX(row.comp_ratio) + " · " + fmtInt(row.comp_count) +
-          " peers · " + (row.comp_source || "") + ")";
+        note = " (" + ratioX(row.comp_ratio) + " · " + fmtInt(row.comp_count) + " peers)";
       }
       if (index === 2) {
         note = " (" + keptFactorsText(row) + ")";
@@ -893,13 +890,13 @@
     sorted.forEach(function (r, i) { if (r.slug === row.slug) { pos = i + 1; } });
     var tradedRatios = lanes.filter(function (l) {
       return l.lane === "traded" && sameCategory(l.category, row.category) && isNum(l.ratio);
-    }).map(function (l) { return l.ratio; });
+    }).map(function (l) { return Math.min(10, Math.max(0.01, l.ratio)); });
     var med = median(tradedRatios);
     var medText = med !== null ? ratioX(med) : ratioX(row.comp_ratio) + " (comp ratio; no traded median in category)";
     var combined = same.reduce(function (sum, r) { return sum + (isNum(r.expected_value_usd) ? r.expected_value_usd : 0); }, 0);
     var html = "<h3>Category context</h3><ul>";
     html += "<li>Position: " + esc(pos) + " of " + esc(same.length) + " in " + esc(catLabel(row.category)) + " by expected value</li>";
-    html += "<li>Median traded ratio in category: " + esc(medText) + "</li>";
+    html += "<li>Median traded ratio in category (winsorized): " + esc(medText) + "</li>";
     html += "<li>Global ratio: " + esc(num4(model.global_ratio)) + "</li>";
     html += "<li>Comp ratio used: " + esc(ratioX(row.comp_ratio)) + " · " + esc(fmtInt(row.comp_count)) + " peers · " + esc(row.comp_source || "") + "</li>";
     html += "<li>Combined expected in category: " + esc(fmtBig(combined)) + "</li>";
@@ -963,7 +960,7 @@
       var flip = (cx - L) > 0.7 * pw;
       var anchor = flip ? "end" : "start";
       var lx = flip ? cx - 7 : cx + 7;
-      var label = esc(truncate(p.name, 18));
+      var label = esc(truncate(p.name, 14));
       if (p.subject) {
         html += '<circle cx="' + f2(cx) + '" cy="' + f2(cy) + '" r="5.5" fill="#c0392b" data-subject="1"/>';
         html += '<text x="' + f2(lx) + '" y="' + f2(cy - 6) + '" text-anchor="' + anchor + '" font-size="11" data-subject="1">' + label + "</text>";
